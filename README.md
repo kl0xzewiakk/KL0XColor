@@ -1,18 +1,29 @@
-# VantixColor
+# KL0XColor
 
 Podkręca kolory całego ekranu w Windows 11, w grach i poza nimi. Darmowy, bez klucza i bez konta.
 
-![Okno VantixColor](assets/okno.png)
+![Okno KL0XColor](assets/okno.png)
 
 ## Instalacja
 
 Wklej w PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/kl0xzewiakk/VantixColor/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/kl0xzewiakk/KL0XColor/main/install.ps1 | iex
 ```
 
-Nie potrzeba uprawnień administratora. Ta sama komenda aktualizuje program.
+Nie potrzeba uprawnień administratora.
+
+## Aktualizacje
+
+W oknie kliknij **Sprawdź aktualizacje**, a potem **Zaktualizuj**. To samo w PowerShell:
+
+```powershell
+kl0x update check   # tylko sprawdza
+kl0x update         # sprawdza i aktualizuje
+```
+
+Ustawienia zostają.
 
 ## Co ustawisz
 
@@ -29,13 +40,13 @@ Skrót włącz / wyłącz: **Ctrl+Alt+F9**
 ## Komendy
 
 ```powershell
-vantix                    # otwiera okno
-vantix preset neon        # ustawia preset
-vantix set zywosc 85      # zmienia jeden suwak
-vantix toggle             # włącza / wyłącza
-vantix game add cs2.exe   # kolory tylko w tej grze
-vantix reset              # naprawia kolory ekranu
-vantix help               # wszystkie komendy
+kl0x                    # otwiera okno
+kl0x preset neon        # ustawia preset
+kl0x set zywosc 85      # zmienia jeden suwak
+kl0x toggle             # włącza / wyłącza
+kl0x game add cs2.exe   # kolory tylko w tej grze
+kl0x reset              # naprawia kolory ekranu
+kl0x help               # wszystkie komendy
 ```
 
 ## Dobrze wiedzieć
@@ -50,7 +61,7 @@ vantix help               # wszystkie komendy
 ## Odinstalowanie
 
 ```powershell
-irm https://raw.githubusercontent.com/kl0xzewiakk/VantixColor/main/uninstall.ps1 | iex
+irm https://raw.githubusercontent.com/kl0xzewiakk/KL0XColor/main/uninstall.ps1 | iex
 ```
 
 ## Budowanie ze źródeł

@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 
-namespace VantixColor
+namespace KL0XColor
 {
     /// <summary>One complete set of colour values.</summary>
     public sealed class Look

@@ -9,7 +9,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Markup;
 using System.Windows.Media;
 
-namespace VantixColor
+namespace KL0XColor
 {
     /// <summary>The window. Layout and styles are in Main.xaml, embedded in the exe.</summary>
     public sealed class MainView
@@ -62,11 +62,44 @@ namespace VantixColor
             Button add = Find<Button>("AddGame");
             add.Click += delegate { OpenGameMenu(add); };
 
+            WireUpdates(Find<Button>("CheckUpdate"), Find<Button>("InstallUpdate"), Find<TextBlock>("UpdateStatus"));
+
             // Closing hides to the tray, because the colours need the app to keep running.
             Window.Closing += (s, e) => { e.Cancel = true; Window.Hide(); };
             _ctl.Previewing = () => Window.IsVisible && Window.IsActive;
             _ctl.Changed += Refresh;
             Refresh();
+        }
+
+        void WireUpdates(Button check, Button install, TextBlock status)
+        {
+            string current = "Wersja " + Updater.Current.ToString(3);
+            status.Text = current;
+            Action<Action> ui = a => Window.Dispatcher.BeginInvoke(a);
+
+            check.Click += delegate
+            {
+                check.IsEnabled = install.IsEnabled = false;
+                status.Text = "Sprawdzam...";
+                Updater.Check((latest, error) => ui(() =>
+                {
+                    check.IsEnabled = true;
+                    install.IsEnabled = latest != null && latest > Updater.Current;
+                    status.Text = latest == null ? "Nie udało się sprawdzić: " + error
+                        : install.IsEnabled ? "Jest nowa wersja " + latest.ToString(3) + " (masz " + Updater.Current.ToString(3) + ")"
+                        : current + ", najnowsza";
+                }));
+            };
+            install.Click += delegate
+            {
+                check.IsEnabled = install.IsEnabled = false;
+                status.Text = "Aktualizuję, program zaraz otworzy się ponownie...";
+                Updater.Install(error => ui(() =>
+                {
+                    check.IsEnabled = install.IsEnabled = true;
+                    status.Text = "Aktualizacja się nie udała: " + error;
+                }));
+            };
         }
 
         void BuildSlider(int i)
@@ -144,7 +177,7 @@ namespace VantixColor
                 {
                     if (p.MainWindowHandle == IntPtr.Zero || string.IsNullOrEmpty(p.MainWindowTitle)) continue;
                     string exe = Controller.NormalizeExe(p.ProcessName);
-                    if (exe == "vantixcolor.exe" || _ctl.Settings.Games.Contains(exe) || !seen.Add(exe)) continue;
+                    if (exe == "kl0xcolor.exe" || _ctl.Settings.Games.Contains(exe) || !seen.Add(exe)) continue;
                     var item = new MenuItem { Header = new TextBlock { Text = p.MainWindowTitle + "  (" + exe + ")" } };
                     item.Click += delegate { _ctl.AddGame(exe); };
                     menu.Items.Add(item);

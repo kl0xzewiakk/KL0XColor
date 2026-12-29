@@ -13,11 +13,11 @@ using System.Windows.Threading;
 using Microsoft.Win32;
 using Forms = System.Windows.Forms;
 
-[assembly: AssemblyTitle("VantixColor")]
-[assembly: AssemblyProduct("VantixColor")]
+[assembly: AssemblyTitle("KL0XColor")]
+[assembly: AssemblyProduct("KL0XColor")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
-namespace VantixColor
+namespace KL0XColor
 {
     public sealed class Preset
     {
@@ -159,12 +159,12 @@ namespace VantixColor
 
         public static bool Autostart
         {
-            get { using (var k = Registry.CurrentUser.OpenSubKey(RunKey)) return k != null && k.GetValue("VantixColor") != null; }
+            get { using (var k = Registry.CurrentUser.OpenSubKey(RunKey)) return k != null && k.GetValue("KL0XColor") != null; }
             set
             {
                 using (var k = Registry.CurrentUser.CreateSubKey(RunKey))
-                    if (value) k.SetValue("VantixColor", "\"" + Assembly.GetExecutingAssembly().Location + "\" --tray");
-                    else k.DeleteValue("VantixColor", false);
+                    if (value) k.SetValue("KL0XColor", "\"" + Assembly.GetExecutingAssembly().Location + "\" --tray");
+                    else k.DeleteValue("KL0XColor", false);
             }
         }
 
@@ -196,31 +196,31 @@ namespace VantixColor
                     return string.Join("\n", names);
                 case "preset":
                     Preset found = FindPreset(rest);
-                    if (found == null) return "!Nie ma presetu \"" + rest + "\". Lista: vantix presets";
+                    if (found == null) return "!Nie ma presetu \"" + rest + "\". Lista: kl0x presets";
                     SetLook(found.Look); Sync();
                     return "Preset: " + found.Name;
                 case "set":
                     int i = a.Length == 3 ? Look.IndexOf(a[1]) : -1, v;
-                    if (i < 0 || !int.TryParse(a[2], out v)) return "!Użycie: vantix set zywosc 80";
+                    if (i < 0 || !int.TryParse(a[2], out v)) return "!Użycie: kl0x set zywosc 80";
                     Look look = Settings.Look.Clone();
                     look.Set(i, v); SetLook(look); Sync();
                     return Look.Params[i].Label + ": " + look.Values[i] + (Engine.Warning == null ? "" : "\n" + Engine.Warning);
                 case "mode":
-                    if (sub != "always" && sub != "games") return "!Użycie: vantix mode always albo vantix mode games";
+                    if (sub != "always" && sub != "games") return "!Użycie: kl0x mode always albo kl0x mode games";
                     Settings.GamesOnly = sub == "games"; Touch(); Sync();
                     return Settings.GamesOnly ? "Kolory tylko w grach z listy." : "Kolory zawsze włączone.";
                 case "game":
                     string exe = a.Length < 3 ? "" : NormalizeExe(string.Join(" ", a, 2, a.Length - 2));
-                    if (exe.Length == 0 || (sub != "add" && sub != "remove")) return "!Użycie: vantix game add cs2.exe";
+                    if (exe.Length == 0 || (sub != "add" && sub != "remove")) return "!Użycie: kl0x game add cs2.exe";
                     if (sub == "add") { AddGame(exe); return "Dodano: " + exe; }
                     bool removed = Settings.Games.Remove(exe); Touch();
                     return removed ? "Usunięto: " + exe : "!Nie ma na liście: " + exe;
                 case "autostart":
-                    if (sub != "on" && sub != "off") return "!Użycie: vantix autostart on albo off";
+                    if (sub != "on" && sub != "off") return "!Użycie: kl0x autostart on albo off";
                     Autostart = sub == "on"; Touch();
                     return sub == "on" ? "Uruchomi się razem z Windowsem." : "Autostart wyłączony.";
                 case "reset": FactoryReset(); return "Przywrócono fabryczne kolory.";
-                default: return "!Nie znam komendy \"" + cmd + "\". Wpisz: vantix help";
+                default: return "!Nie znam komendy \"" + cmd + "\". Wpisz: kl0x help";
             }
         }
 
@@ -256,13 +256,13 @@ namespace VantixColor
 
     static class Program
     {
-        static readonly string PipeName = "VantixColor-" + Process.GetCurrentProcess().SessionId;
+        static readonly string PipeName = "KL0XColor-" + Process.GetCurrentProcess().SessionId;
 
         [STAThread]
         static void Main(string[] args)
         {
             bool first;
-            using (new Mutex(true, @"Local\VantixColor", out first))
+            using (new Mutex(true, @"Local\KL0XColor", out first))
             {
                 if (!first) { SendShow(); return; }
                 Run(Array.IndexOf(args, "--tray") >= 0);
@@ -287,8 +287,8 @@ namespace VantixColor
 
         static void Run(bool startHidden)
         {
-            string data = Environment.GetEnvironmentVariable("VANTIXCOLOR_HOME");
-            if (string.IsNullOrEmpty(data)) data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VantixColor");
+            string data = Environment.GetEnvironmentVariable("KL0XCOLOR_HOME");
+            if (string.IsNullOrEmpty(data)) data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KL0XColor");
             Directory.CreateDirectory(data);
 
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
@@ -303,12 +303,12 @@ namespace VantixColor
             var tray = new Forms.NotifyIcon
             {
                 Icon = System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location),
-                Text = "VantixColor", ContextMenuStrip = menu, Visible = true
+                Text = "KL0XColor", ContextMenuStrip = menu, Visible = true
             };
             tray.MouseClick += (s, e) => { if (e.Button == Forms.MouseButtons.Left) show(); };
 
             // Message-only window that receives the global shortcut.
-            var hot = new HwndSource(new HwndSourceParameters("VantixColorHotkey") { ParentWindow = new IntPtr(-3) });
+            var hot = new HwndSource(new HwndSourceParameters("KL0XColorHotkey") { ParentWindow = new IntPtr(-3) });
             hot.AddHook(delegate(IntPtr h, int msg, IntPtr w, IntPtr l, ref bool handled)
             {
                 if (msg == 0x0312) { ctl.SetOn(!ctl.Settings.On); handled = true; }
@@ -345,7 +345,7 @@ namespace VantixColor
                         string cmd = line.Trim().ToLowerInvariant();
                         string reply = (string)ui.Invoke(new Func<string>(() =>
                         {
-                            if (cmd == "show") { show(); return "VantixColor otwarty."; }
+                            if (cmd == "show") { show(); return "KL0XColor otwarty."; }
                             if (cmd == "quit") { ctl.Shutdown(); return "Zamknięto, kolory przywrócone."; }
                             try { return ctl.Execute(line); }
                             catch (Exception ex) { return "!Błąd: " + ex.Message; }

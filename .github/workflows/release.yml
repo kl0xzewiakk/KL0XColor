@@ -17,5 +17,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create $env:GITHUB_REF_NAME dist/VantixColor.exe dist/vantix.exe dist/SHA256SUMS.txt --title "VantixColor $env:GITHUB_REF_NAME" --generate-notes
+          gh release create $env:GITHUB_REF_NAME dist/KL0XColor.exe dist/kl0x.exe dist/SHA256SUMS.txt --title "KL0XColor $env:GITHUB_REF_NAME" --generate-notes
           exit $LASTEXITCODE
