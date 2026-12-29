@@ -1,0 +1,21 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: powershell
+        run: .\build.ps1 -Version $env:GITHUB_REF_NAME.TrimStart('v')
+      - name: Publish release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME dist/VantixColor.exe dist/vantix.exe dist/SHA256SUMS.txt --title "VantixColor $env:GITHUB_REF_NAME" --generate-notes
+          exit $LASTEXITCODE
