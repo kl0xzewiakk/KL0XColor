@@ -23,7 +23,7 @@ kl0x update check   # tylko sprawdza
 kl0x update         # sprawdza i aktualizuje
 ```
 
-Ustawienia zostają.
+Suwaki, preset Moje i lista gier zostają po aktualizacji. Są w `%LOCALAPPDATA%\KL0XColor`, osobno od programu.
 
 ## Co ustawisz
 
