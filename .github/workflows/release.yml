@@ -1,6 +1,7 @@
-name: release
+name: build
 on:
   push:
+    branches: [main, rust]
     tags: ['v*']
 permissions:
   contents: write
@@ -9,10 +10,23 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check that the tag matches Cargo.toml
+        if: github.ref_type == 'tag'
+        shell: powershell
+        run: |
+          $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version = "(.+?)"').Groups[1].Value
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "Cargo.toml has $v, tag is $env:GITHUB_REF_NAME" }
+      - name: Test
+        run: cargo test --locked
       - name: Build
         shell: powershell
-        run: .\build.ps1 -Version $env:GITHUB_REF_NAME.TrimStart('v')
+        run: .\build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KL0XColor
+          path: dist
       - name: Publish release
+        if: github.ref_type == 'tag'
         shell: powershell
         env:
           GH_TOKEN: ${{ github.token }}

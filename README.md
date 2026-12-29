@@ -1,6 +1,6 @@
 # KL0XColor
 
-Podkręca kolory całego ekranu w Windows 11, w grach i poza nimi. Darmowy, bez klucza i bez konta.
+Podkręca kolory całego ekranu w Windows 11, w grach i poza nimi. Darmowy, bez klucza i bez konta. Napisany w Ruście, bez .NET i bez przeglądarki w środku.
 
 ![Okno KL0XColor](assets/okno.png)
 
@@ -37,6 +37,12 @@ Do tego 8 gotowych presetów i jeden własny. Kolory mogą działać zawsze albo
 
 Skrót włącz / wyłącz: **Ctrl+Alt+F9**
 
+## Działanie w tle
+
+Kolory są, dopóki program działa, bo Windows cofa nasycenie razem z zamknięciem programu. Dlatego KL0XColor sam startuje z Windowsem i siedzi obok zegara, bez otwierania okna. Ustawienia zapisują się same i wracają po każdym uruchomieniu.
+
+Nie chcesz autostartu? Wyłącz **Uruchamiaj z Windowsem** w oknie albo wpisz `kl0x autostart off`.
+
 ## Komendy
 
 ```powershell
@@ -66,4 +72,4 @@ irm https://raw.githubusercontent.com/kl0xzewiakk/KL0XColor/main/uninstall.ps1 |
 
 ## Budowanie ze źródeł
 
-`.\build.ps1` używa kompilatora C#, który jest w każdym Windows 11. Pliki trafiają do `dist`.
+Potrzebny jest [Rust](https://rustup.rs) z narzędziami MSVC. Uruchom `.\build.ps1`, pliki trafią do `dist`.
